@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vizstudio.piggydance.tech/sitemap.xml
