@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Learn two reliable ways to add timed lyrics to a music visualizer video on Android: importing .lrc or .srt files, or tapping along line by line in VizStudio.">
+<title>How to Sync LRC &amp; SRT Lyrics to a Music Video on Android · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html">
+<link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html">
+<link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html">
+<meta property="og:site_name" content="VizStudio by PiggyDance">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Sync LRC &amp; SRT Lyrics to a Music Video on Android · VizStudio">
+<meta property="og:description" content="Learn two reliable ways to add timed lyrics to a music visualizer video on Android: importing .lrc or .srt files, or tapping along line by line in VizStudio.">
+<meta property="og:url" content="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Sync LRC &amp; SRT Lyrics to a Music Video on Android · VizStudio">
+<meta name="twitter:description" content="Learn two reliable ways to add timed lyrics to a music visualizer video on Android: importing .lrc or .srt files, or tapping along line by line in VizStudio.">
+<meta name="twitter:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Sync LRC & SRT Lyrics to a Music Video on Android","description":"Learn two reliable ways to add timed lyrics to a music visualizer video on Android: importing .lrc or .srt files, or tapping along line by line in VizStudio.","inLanguage":"en","image":"https://vizstudio.piggydance.tech/og-cover.png","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Organization","name":"PiggyDance","url":"https://piggydance.tech/"},"publisher":{"@type":"Organization","name":"PiggyDance","url":"https://piggydance.tech/"},"mainEntityOfPage":"https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html"},{"@type":"HowTo","name":"How to Sync LRC & SRT Lyrics to a Music Video on Android","description":"Learn two reliable ways to add timed lyrics to a music visualizer video on Android: importing .lrc or .srt files, or tapping along line by line in VizStudio.","step":[{"@type":"HowToStep","position":1,"name":"Open your song in VizStudio","text":"Create a project with your audio track and chosen visualizer template."},{"@type":"HowToStep","position":2,"name":"Import .lrc/.srt or paste plain lyrics","text":"Load an existing timed lyric file or paste plain-text lines into the Lyrics panel."},{"@type":"HowToStep","position":3,"name":"Sync and shift timing","text":"Tap along as the song plays or apply a global offset to lock cues to the vocals."},{"@type":"HowToStep","position":4,"name":"Style typography and export MP4","text":"Adjust font, position, shadow, and aspect ratio, then render locally up to 1080p 60fps."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between LRC and SRT lyric files?","acceptedAnswer":{"@type":"Answer","text":"LRC files use compact line-start timestamps like [mm:ss.xx] designed for songs, while SRT files store explicit start-to-end cue intervals. VizStudio parses both formats natively."}},{"@type":"Question","name":"Can I fix timing if my final master has extra intro silence?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the lyric offset shift to nudge all cues forward or backward together without re-timing every line."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/" aria-label="VizStudio home"><img src="/icon.png" width="42" height="42" alt="VizStudio app icon">VizStudio</a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+    <a class="support" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<main id="main" class="document">
+<article>
+<p class="eyebrow">Guide  /  Synced Lyric Video Maker</p>
+<h1>How to Sync LRC &amp; SRT Lyrics to a Music Video on Android</h1>
+<p class="intro">Synced lyrics hold viewer attention far longer than a static album cover. VizStudio supports both structured subtitle files (.lrc and .srt) and fast tap-to-time lyric alignment right inside your Android music visualizer project.</p>
+<h2 id="method-1">Method 1: Import an existing .lrc or .srt lyric file</h2>
+<p>If you already have timed lyrics exported from your DAW, distribution notes, or subtitle editor, importing them takes seconds:</p>
+<ol>
+  <li>Open your audio project in VizStudio and open the <strong>Lyrics</strong> panel.</li>
+  <li>Select your <code>.lrc</code> (timestamped lyric file like <code>[00:14.50] Line one</code>) or <code>.srt</code> subtitle file from device storage.</li>
+  <li>VizStudio parses the cues automatically and maps each line onto your audio timeline.</li>
+  <li>Play the track to verify alignment. If the whole file starts half a second early or late (common when switching between a demo and final master), use the global <strong>timing shift</strong> control instead of editing every line manually.</li>
+</ol>
+
+<h2 id="method-2">Method 2: Paste plain text and tap-to-time by ear</h2>
+<p>No timestamp file yet? Paste your plain-text lyrics directly into VizStudio—one lyric line per row—and time them naturally while listening:</p>
+<ol>
+  <li>Clean up empty lines and keep each row short enough to read at a glance on a vertical phone screen (roughly 5–8 words per line).</li>
+  <li>Start playback from the beginning of the song (or chorus for a short teaser).</li>
+  <li>Tap at the exact moment each line begins. VizStudio records timestamps as you listen in real time.</li>
+  <li>Replay the section and fine-tune any single line whose cue feels slightly early or late.</li>
+</ol>
+
+<h2 id="polish">Style lyrics so they stay readable over motion</h2>
+<p>High-contrast typography makes the difference between a polished lyric video and a cluttered clip:</p>
+<ul>
+  <li>Place lyrics in a calmer visual zone (lower third or upper safe area, avoiding TikTok/Reels side UI buttons in 9:16 exports).</li>
+  <li>Add subtle shadow or soft glow when laying light text over bright photography or video backgrounds.</li>
+  <li>Pair lyrics with a reactive audio spectrum ring or subtle bottom bar from our <a href="/guides/audio-visualizer-android.html">Android audio visualizer guide</a>.</li>
+</ul>
+
+<h2 id="export">Preview and render in 1080p MP4</h2>
+<p>Play the full timeline once from start to finish to confirm smooth transitions between verses, choruses, and instrumental breaks. When everything feels locked to the vocal phrasing, choose 9:16, 1:1, or 16:9 and export your MP4 locally at up to 1080p 60fps.</p>
+<h2 id="faq">Common questions</h2>
+<div class="faq-list">
+<details open><summary>What is the difference between LRC and SRT lyric files?</summary><p>LRC files use compact line-start timestamps like [mm:ss.xx] designed for songs, while SRT files store explicit start-to-end cue intervals. VizStudio parses both formats natively.</p></details>
+<details><summary>Can I fix timing if my final master has extra intro silence?</summary><p>Yes. Use the lyric offset shift to nudge all cues forward or backward together without re-timing every line.</p></details>
+</div>
+<div class="cta-box">
+  <h2>Create synced lyric videos on Android</h2>
+  <p>Download VizStudio from Google Play to combine LRC/SRT lyrics with 130+ audio visualizer templates.</p>
+  <a class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Get VizStudio on Google Play <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+<aside aria-label="On this page">
+<h2>On this page</h2>
+<a href="#method-1">Method 1: Import .lrc or .srt</a>
+<a href="#method-2">Method 2: Tap-to-time plain text</a>
+<a href="#polish">Polish timing &amp; typography</a>
+<a href="#export">Combine with spectrum &amp; export</a>
+<a href="#faq">Common questions</a>
+</aside>
+</main>
+<footer>
+  <p>© <a href="https://piggydance.tech/">PiggyDance</a> · VizStudio · Ages 18+</p>
+  <nav aria-label="Footer">
+    <a href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+    <a href="/delete-account.html">Delete account</a>
+    <a href="mailto:narutow.cn@gmail.com">narutow.cn@gmail.com</a>
+  </nav>
+</footer>
+</body>
+</html>
