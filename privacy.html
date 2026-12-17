@@ -26,8 +26,8 @@
 <article>
 <p class="eyebrow">VizStudio &nbsp; / &nbsp; PiggyDance</p>
 <h1>Privacy policy</h1>
-<p class="intro">PiggyDance operates VizStudio for Android. Editing and rendering run on your device. Online services handle sign-in, credits, purchases and optional rewarded ads.</p>
-<p>Last updated December 16, 2026 · For adults aged 18 and over</p>
+<p class="intro">PiggyDance operates VizStudio for Android. Editing and rendering run on your device. Online services handle sign-in, credits, purchases, optional rewarded ads, and privacy-respecting analytics and crash diagnostics.</p>
+<p>Last updated December 17, 2026 · For adults aged 18 and over</p>
 <h2 id="media">Music, lyrics and projects</h2>
 <p>You choose the audio, images, videos and lyrics you use. VizStudio processes them locally and stores drafts and working copies in app storage. The wallet does not receive the audio, images, videos, lyrics or project files.</p>
 <p>When you save, share or export, files can go to your gallery or the destination you choose. A template you share may contain embedded images. Android backup and device transfer settings may include saved templates, video assets and favorites. Keep your own copies of important work.</p>
@@ -45,6 +45,9 @@
 <p>Where ads are available, you can choose to watch one for credits. Google’s User Messaging Platform checks whether a consent prompt is needed and records your privacy choices. Where offered, open <strong>Credits → Ad privacy options</strong> to revisit your choices. Android settings also let you manage your advertising ID.</p>
 <p>Google AdMob and its advertising partners may collect or share IP addresses, approximate location, app and ad interactions, crash and performance diagnostics, advertising ID, app set ID and other device or account identifiers for ad delivery, measurement, analytics and fraud prevention.</p>
 <p>To verify a reward, VizStudio sends a hashed wallet identifier and a random request ID to AdMob. Google sends our service signed reward details, including the ad unit, transaction identifier, time and amount. We record the reward, a transaction hash and the request identifier to prevent duplicates and enforce daily limits.</p>
+<h2 id="diagnostics">Analytics, diagnostics and Play services</h2>
+<p>VizStudio uses Google Analytics for Firebase and Firebase Crashlytics to understand core feature usage (such as template selection, export outcomes, credit purchases and rewarded-ad completion) and to detect crashes or rendering errors. Analytics events and crash reports contain coarse technical metadata (such as duration buckets, resolution presets and error codes) and do not include your audio files, images, videos, lyrics, file paths, email address or purchase tokens.</p>
+<p>Consent choices recorded by Google’s User Messaging Platform are synchronized with Google Consent Mode for analytics and advertising signals. VizStudio also uses Google Play In-App Review and Google Play In-App Updates so you can rate the app or install new releases through Google Play.</p>
 <h2 id="retention">Retention and deletion</h2>
 <p>Wallet and export records remain associated with your account until you delete it. During active purchase verification or consumption retries, we may store the purchase token. We clear it on completion or cancellation, or when a reconciliation run closes an expired retry. Each retry stage, verification and consumption, has a three-day window.</p>
 <p>When <a href="delete-account.html">account deletion</a> completes, we remove the Firebase account and the associated balance, history, reward and export data. We retain one-way hashes of the deleted user ID and purchase tokens with removal markers to prevent reuse. These safeguards have no scheduled expiry. Account deletion leaves local files and your Google Account intact.</p>
@@ -59,6 +62,7 @@
 <a href="#identity">Sign-in</a>
 <a href="#wallet">Wallet and purchases</a>
 <a href="#ads">Ads and choices</a>
+<a href="#diagnostics">Analytics and diagnostics</a>
 <a href="#retention">Retention and deletion</a>
 <a href="#contact">Contact PiggyDance</a>
 </aside>
