@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="description" content="浏览器本地运行的在线 LRC 歌词时间轴打点器与 SRT/VTT 转 LRC 转换工具。加载本地歌曲按空格逐句打点对轨，一键导出 .lrc 或 .srt 字幕文件。">
+<title>在线 LRC 歌词时间轴打点器与 SRT 转 LRC 工具 · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html">
+<link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html">
+<link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<meta property="og:site_name" content="VizStudio by PiggyDance">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="在线 LRC 歌词时间轴打点器与 SRT 转 LRC 工具 · VizStudio">
+<meta property="og:description" content="无需上传云端，在浏览器直接加载本地音频逐句按键打点制作 LRC 歌词，或一键将 SRT/VTT 字幕转换为 LRC。">
+<meta property="og:url" content="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线 LRC 歌词时间轴打点器与 SRT 转 LRC 工具 · VizStudio">
+<meta name="twitter:description" content="无需上传云端，在浏览器直接加载本地音频逐句按键打点制作 LRC 歌词，或一键将 SRT/VTT 字幕转换为 LRC。">
+<meta name="twitter:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"VizStudio 在线 LRC 歌词打点器与 SRT 转换工具","url":"https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Browser)","inLanguage":"zh-Hans","description":"纯浏览器本地运行的 LRC 同步歌词时间轴制作工具与 SRT/VTT 字幕互转工具。","publisher":{"@type":"Organization","name":"PiggyDance","url":"https://piggydance.tech/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"制作 LRC 歌词时音频文件会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。你选择的 MP3、WAV、FLAC 或 M4A 音频仅通过浏览器本地句柄解码播放，音频和歌词文本全程保留在你的设备中。"}},{"@type":"Question","name":"如何把剪辑软件导出的 SRT 字幕转成 LRC 歌词？","acceptedAnswer":{"@type":"Answer","text":"点击「导入 .LRC / .SRT / .VTT」选择字幕文件，工具会自动提取时间轴并转换为 [分:秒.百分秒] 格式，点击「下载 .LRC」即可保存。"}},{"@type":"Question","name":"做好 LRC 歌词后怎么合成 1080p 60fps 音乐可视化频谱视频？","acceptedAnswer":{"@type":"Answer","text":"在 Android 手机打开 VizStudio，可直接从文件管理器把音频或 .lrc 文件分享给 VizStudio，或在「文字 → 歌词」面板导入该 .lrc 文件，搭配 130+ 律动频谱模板本地渲染高清 MP4。"}}]}]}</script>
+<style>
+.tool-wrap{padding:clamp(2rem,4vw,3.4rem) 0}
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem;margin-top:1.8rem;align-items:start}
+.tool-box{background:var(--panel);border:1px solid var(--rule);border-radius:1.25rem;padding:1.35rem}
+.tool-box h2{font-size:1.22rem;margin-bottom:.85rem}
+.tool-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-bottom:.85rem}
+.tool-btn{appearance:none;border:1px solid #4c4f55;background:var(--panel-hi);color:var(--ink);border-radius:999px;padding:.5rem 1rem;font:600 .88rem/1.3 inherit;cursor:pointer}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tool-btn.primary{background:var(--accent);border-color:var(--accent);color:#152305;font-weight:700}
+.tool-btn.primary:hover{background:#e2ffaf;color:#101904}
+.tool-textarea{width:100%;min-height:14rem;background:#121316;color:var(--ink);border:1px solid var(--rule);border-radius:.9rem;padding:.9rem;font:500 .94rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.cue-list{max-height:25rem;overflow-y:auto;display:grid;gap:.45rem;padding-right:.25rem}
+.cue-item{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:center;padding:.55rem .75rem;border-radius:.75rem;background:#131518;border:1px solid transparent;cursor:pointer}
+.cue-item.active{border-color:var(--accent);background:rgba(204,251,118,.09)}
+.cue-time{font:650 .82rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:#1d2416;padding:.22rem .5rem;border-radius:.45rem;min-width:5.4rem;text-align:center}
+.cue-time.unset{color:var(--muted);background:#1f2126}
+.cue-text{color:var(--ink);font-size:.94rem}
+.cue-nudge{display:flex;gap:.25rem}
+.cue-nudge button{appearance:none;border:1px solid var(--rule);background:var(--panel);color:var(--muted);border-radius:.4rem;padding:.15rem .42rem;font-size:.76rem;cursor:pointer}
+.cue-nudge button:hover{border-color:var(--accent);color:var(--accent)}
+.audio-bar{width:100%;margin:.5rem 0 .85rem;accent-color:#ccfb76}
+.kbd{display:inline-block;padding:.1rem .45rem;border-radius:.35rem;border:1px solid #4e5258;background:#131518;font:600 .78rem/1.3 ui-monospace,monospace;color:var(--accent)}
+.status-line{font-size:.86rem;color:var(--muted);margin-top:.45rem}
+@media(max-width:56rem){.tool-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header>
+  <a class="brand" href="/zh/" aria-label="VizStudio 首页"><img src="/icon.png" width="42" height="42" alt="VizStudio 图标">VizStudio</a>
+  <nav aria-label="主导航">
+    <a href="/zh/">首页</a>
+    <a href="/templates/">模板库</a>
+    <a href="/zh/tools/lrc-maker.html" aria-current="page">LRC 打点工具</a>
+    <a href="/zh/guides/music-visualizer-spectrum-android.html">教程</a>
+    <a class="support" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dweb_lrc_tool_zh%26utm_medium%3Dheader" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<div class="lang-bar" role="navigation" aria-label="语言切换">
+  <a href="/tools/lrc-maker.html" hreflang="en">EN</a>
+  <a href="/zh/tools/lrc-maker.html" hreflang="zh-Hans" aria-current="page">简体中文</a>
+</div>
+<main id="main" class="tool-wrap">
+  <p class="eyebrow">浏览器本地创作工具  /  零云端上传</p>
+  <h1 style="font-size:clamp(2rem,4.4vw,3.4rem)">在线 LRC 歌词打点器 &amp; SRT 字幕互转</h1>
+  <p class="intro">直接选择设备上的本地歌曲播放，粘贴纯文本歌词或导入 <code>.srt</code> / <code>.vtt</code> / <code>.lrc</code> 文件，跟随人声唱词按下键盘 <span class="kbd">空格键</span>（或点击<strong>打点当前行</strong>）即可逐句生成精准时间轴。</p>
+
+  <div class="tool-grid">
+    <section class="tool-box" aria-labelledby="step-audio">
+      <h2 id="step-audio">1. 选择音频与输入歌词</h2>
+      <div class="tool-row">
+        <label class="tool-btn" for="audioFile">选择本地音频 (MP3/WAV/FLAC/M4A)</label>
+        <input id="audioFile" type="file" accept="audio/*" hidden>
+        <label class="tool-btn" for="subFile">导入 .LRC / .SRT / .VTT</label>
+        <input id="subFile" type="file" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden>
+        <button type="button" class="tool-btn" id="loadSampleBtn">载入示例歌词</button>
+      </div>
+      <audio id="player" class="audio-bar" controls preload="metadata"></audio>
+      <div class="tool-row">
+        <span style="font-size:.84rem;color:var(--muted)">倍速：</span>
+        <button type="button" class="tool-btn" data-rate="0.75">0.75×</button>
+        <button type="button" class="tool-btn" data-rate="1">1.0×</button>
+        <button type="button" class="tool-btn" data-rate="1.25">1.25×</button>
+      </div>
+      <label for="rawLyrics" style="display:block;font-size:.88rem;color:var(--muted);margin:.6rem 0 .4rem">粘贴或修改歌词（每行一句，支持直接粘贴带时间轴的 LRC 或 SRT）：</label>
+      <textarea id="rawLyrics" class="tool-textarea" placeholder="霓虹在夜色里缓缓退去&#10;鼓点推着声波划破天际&#10;每一拍心跳都有迹可循&#10;把旋律凝成流动的光影"></textarea>
+      <div class="tool-row" style="margin-top:.8rem;margin-bottom:0">
+        <button type="button" class="tool-btn primary" id="applyLinesBtn">载入右侧时间轴 →</button>
+        <button type="button" class="tool-btn" id="clearTimesBtn">清空时间标签</button>
+      </div>
+      <p id="statusMsg" class="status-line">就绪：选择音频并点击「载入右侧时间轴」即可开始打点。</p>
+    </section>
+
+    <section class="tool-box" aria-labelledby="step-sync">
+      <h2 id="step-sync">2. 逐句打点对轨与导出</h2>
+      <div class="tool-row">
+        <button type="button" class="tool-btn primary" id="stampBtn">打点当前行 (空格键)</button>
+        <button type="button" class="tool-btn" id="offsetMinusBtn">整体提前 100ms</button>
+        <button type="button" class="tool-btn" id="offsetPlusBtn">整体延后 100ms</button>
+      </div>
+      <div id="cueList" class="cue-list" role="list" aria-label="歌词打点时间轴"></div>
+      <div class="tool-row" style="margin-top:1rem;margin-bottom:0">
+        <button type="button" class="tool-btn primary" id="downloadLrcBtn">下载 .LRC 文件</button>
+        <button type="button" class="tool-btn" id="downloadSrtBtn">下载 .SRT 文件</button>
+        <button type="button" class="tool-btn" id="copyLrcBtn">复制 LRC 文本</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-box" style="margin-top:2.2rem" aria-labelledby="render-cta">
+    <h2 id="render-cta">把做好的 .LRC 歌词与音频一键合成 1080p 60fps 音乐频谱 MV</h2>
+    <p>在 Android 手机安装 <strong>VizStudio</strong>，可直接将音频或 <code>.lrc</code> / <code>.srt</code> 文件分享至 VizStudio 打开，自由搭配 130+ 款实时 GPU 渲染的环形声波、音频频谱柱与粒子模板，手机本地导出 9:16、1:1 或 16:9 高清 MP4。</p>
+    <div class="buttons" style="margin-top:1rem">
+      <a class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dweb_lrc_tool_zh%26utm_medium%3Dcta_box" rel="noopener">前往 Google Play 下载 VizStudio <span aria-hidden="true">↗</span></a>
+      <a class="btn-secondary" href="/templates/">浏览 130+ 音频可视化模板 →</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">常见问题</h2>
+    <div class="faq-list">
+      <details open><summary>制作 LRC 歌词时音频文件会上传到服务器吗？</summary><p>不会。你选择的 MP3、WAV、FLAC 或 M4A 音频仅在浏览器本地解码播放，音频和歌词全程不会离开你的设备。</p></details>
+      <details><summary>如何把 SRT 或 VTT 字幕转成 LRC 歌词？</summary><p>点击<strong>导入 .LRC / .SRT / .VTT</strong> 选择字幕文件，右侧列表会自动解析每句起始时间，确认无误后点击<strong>下载 .LRC 文件</strong>即可完成转换。</p></details>
+      <details><summary>AI 写歌（如导出后的 MP3 歌曲）怎么快速配同步歌词频谱发短视频？</summary><p>先在本页或 VizStudio 应用内的「文字 → 歌词」面板逐句点击打点对轨，再选一套 9:16 竖屏环形频谱或黑胶封面模板，即可在手机本地渲染出 1080p 60fps 的音乐短视频。</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© <a href="https://piggydance.tech/">PiggyDance</a> · VizStudio · 18 岁及以上适用</p>
+  <nav aria-label="页脚导航">
+    <a href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play</a>
+    <a href="/templates/">模板库</a>
+    <a href="/privacy.html">隐私政策</a>
+    <a href="/terms.html">使用条款</a>
+    <a href="/delete-account.html">删除账号</a>
+  </nav>
+</footer>
+<script>
+(function(){
+  const player = document.getElementById('player');
+  const rawEl = document.getElementById('rawLyrics');
+  const cueListEl = document.getElementById('cueList');
+  const statusEl = document.getElementById('statusMsg');
+  let cues = [];
+  let activeIdx = 0;
+  let trackBase = 'lyrics';
+
+  function fmtLrc(sec){
+    if (sec == null || isNaN(sec) || sec < 0) return null;
+    const totalCs = Math.round(sec * 100);
+    const mm = String(Math.floor(totalCs / 6000)).padStart(2, '0');
+    const ss = String(Math.floor((totalCs % 6000) / 100)).padStart(2, '0');
+    const cs = String(totalCs % 100).padStart(2, '0');
+    return '[' + mm + ':' + ss + '.' + cs + ']';
+  }
+
+  function fmtSrt(sec){
+    const msTotal = Math.max(0, Math.round((sec || 0) * 1000));
+    const hh = String(Math.floor(msTotal / 3600000)).padStart(2, '0');
+    const mm = String(Math.floor((msTotal % 3600000) / 60000)).padStart(2, '0');
+    const ss = String(Math.floor((msTotal % 60000) / 1000)).padStart(2, '0');
+    const ms = String(msTotal % 1000).padStart(3, '0');
+    return hh + ':' + mm + ':' + ss + ',' + ms;
+  }
+
+  function parseTimeToken(h, m, s, frac){
+    const hh = h ? parseInt(h, 10) : 0;
+    const mm = parseInt(m, 10) || 0;
+    const ss = parseInt(s, 10) || 0;
+    let f = 0;
+    if (frac) f = parseInt(frac.padEnd(3, '0').slice(0, 3), 10) / 1000;
+    return hh * 3600 + mm * 60 + ss + f;
+  }
+
+  function parseInput(text){
+    const normalized = text.replace(/\r\n?/g, '\n').trim();
+    if (!normalized) return [];
+    if (normalized.includes('-->')) {
+      const blocks = normalized.replace(/^WEBVTT[^\n]*\n+/i, '').split(/\n{2,}/);
+      const out = [];
+      const arrowRe = /(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{1,3})\s*-->/;
+      for (const b of blocks) {
+        const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
+        const idx = lines.findIndex(l => arrowRe.test(l));
+        if (idx >= 0) {
+          const m = arrowRe.exec(lines[idx]);
+          const body = lines.slice(idx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+          if (body) out.push({ time: parseTimeToken(m[1], m[2], m[3], m[4]), text: body });
+        }
+      }
+      if (out.length) return out;
+    }
+    const lrcRe = /^\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\](.*)$/;
+    const out = [];
+    for (const rawLine of normalized.split('\n')) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (/^\[(ti|ar|al|by|offset|length|re|ve):/i.test(line)) continue;
+      const m = lrcRe.exec(line);
+      if (m) {
+        const body = m[4].replace(/\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g, '').trim();
+        if (body) out.push({ time: parseTimeToken(null, m[1], m[2], m[3]), text: body });
+      } else {
+        out.push({ time: null, text: line });
+      }
+    }
+    return out;
+  }
+
+  function render(){
+    cueListEl.innerHTML = '';
+    cues.forEach((cue, i) => {
+      const row = document.createElement('div');
+      row.className = 'cue-item' + (i === activeIdx ? ' active' : '');
+      row.setAttribute('role', 'listitem');
+      const stamp = fmtLrc(cue.time);
+      const tSpan = document.createElement('span');
+      tSpan.className = 'cue-time' + (stamp ? '' : ' unset');
+      tSpan.textContent = stamp || '[--:--.--]';
+      const txt = document.createElement('span');
+      txt.className = 'cue-text';
+      txt.textContent = cue.text;
+      const nudges = document.createElement('div');
+      nudges.className = 'cue-nudge';
+      const bMinus = document.createElement('button');
+      bMinus.type = 'button'; bMinus.textContent = '−0.2s';
+      bMinus.onclick = (e) => { e.stopPropagation(); if (cue.time != null) { cue.time = Math.max(0, cue.time - 0.2); render(); } };
+      const bPlus = document.createElement('button');
+      bPlus.type = 'button'; bPlus.textContent = '+0.2s';
+      bPlus.onclick = (e) => { e.stopPropagation(); if (cue.time != null) { cue.time = cue.time + 0.2; render(); } };
+      nudges.append(bMinus, bPlus);
+      row.onclick = () => {
+        activeIdx = i;
+        if (cue.time != null && player.src) player.currentTime = cue.time;
+        render();
+      };
+      row.append(tSpan, txt, nudges);
+      cueListEl.appendChild(row);
+    });
+    const activeNode = cueListEl.children[activeIdx];
+    if (activeNode) activeNode.scrollIntoView({ block: 'nearest' });
+  }
+
+  function loadFromTextarea(){
+    cues = parseInput(rawEl.value);
+    activeIdx = 0;
+    render();
+    statusEl.textContent = cues.length ? ('已载入 ' + cues.length + ' 行歌词。播放音频并按空格键逐行打点。') : '请先粘贴或输入歌词。';
+  }
+
+  function stampCurrent(){
+    if (!cues.length) loadFromTextarea();
+    if (!cues.length) return;
+    if (activeIdx >= cues.length) activeIdx = cues.length - 1;
+    cues[activeIdx].time = player.currentTime || 0;
+    if (player.paused && player.src) player.play().catch(()=>{});
+    if (activeIdx < cues.length - 1) activeIdx++;
+    render();
+  }
+
+  function buildLrc(){
+    if (!cues.length) loadFromTextarea();
+    return cues.map((c, i) => (fmtLrc(c.time != null ? c.time : i * 3) + ' ' + c.text)).join('\n') + '\n';
+  }
+
+  function buildSrt(){
+    if (!cues.length) loadFromTextarea();
+    const dur = player.duration && isFinite(player.duration) ? player.duration : 9999;
+    return cues.map((c, i) => {
+      const start = c.time != null ? c.time : i * 3;
+      const next = (i + 1 < cues.length && cues[i + 1].time != null) ? Math.max(start + 0.5, cues[i + 1].time - 0.05) : Math.min(dur, start + 3.2);
+      return (i + 1) + '\n' + fmtSrt(start) + ' --> ' + fmtSrt(next) + '\n' + c.text;
+    }).join('\n\n') + '\n';
+  }
+
+  function downloadBlob(content, ext, mime){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = trackBase + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  document.getElementById('audioFile').onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    trackBase = f.name.replace(/\.[^.]+$/, '') || 'lyrics';
+    player.src = URL.createObjectURL(f);
+    statusEl.textContent = '已加载本地音频：' + f.name;
+  };
+  document.getElementById('subFile').onchange = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    trackBase = f.name.replace(/\.[^.]+$/, '') || trackBase;
+    rawEl.value = await f.text();
+    loadFromTextarea();
+    statusEl.textContent = '已导入 ' + f.name + '（共 ' + cues.length + ' 句）。';
+  };
+  document.getElementById('loadSampleBtn').onclick = () => {
+    rawEl.value = '霓虹在夜色里缓缓退去\n鼓点推着声波划破天际\n每一拍心跳都有迹可循\n把旋律凝成流动的光影';
+    loadFromTextarea();
+  };
+  document.getElementById('applyLinesBtn').onclick = loadFromTextarea;
+  document.getElementById('clearTimesBtn').onclick = () => { cues.forEach(c => c.time = null); activeIdx = 0; render(); };
+  document.getElementById('stampBtn').onclick = stampCurrent;
+  document.getElementById('offsetMinusBtn').onclick = () => { cues.forEach(c => { if (c.time != null) c.time = Math.max(0, c.time - 0.1); }); render(); };
+  document.getElementById('offsetPlusBtn').onclick = () => { cues.forEach(c => { if (c.time != null) c.time += 0.1; }); render(); };
+  document.getElementById('downloadLrcBtn').onclick = () => downloadBlob(buildLrc(), '.lrc', 'text/plain;charset=utf-8');
+  document.getElementById('downloadSrtBtn').onclick = () => downloadBlob(buildSrt(), '.srt', 'application/x-subrip;charset=utf-8');
+  document.getElementById('copyLrcBtn').onclick = async () => {
+    await navigator.clipboard.writeText(buildLrc());
+    statusEl.textContent = '已复制 LRC 歌词文本到剪贴板。';
+  };
+  document.querySelectorAll('[data-rate]').forEach(btn => {
+    btn.onclick = () => { player.playbackRate = parseFloat(btn.dataset.rate); };
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== rawEl && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      stampCurrent();
+    }
+  });
+  loadFromTextarea();
+})();
+</script>
+</body>
+</html>

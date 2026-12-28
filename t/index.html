@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Open this audio visualizer preset directly in VizStudio on Android for live 60fps beat-synced preview and 1080p MP4 export.">
+<title>Open Audio Visualizer Preset · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:site_name" content="VizStudio Creator Community">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audio Visualizer Preset · VizStudio">
+<meta property="og:description" content="Preview this music spectrum &amp; lyric preset live at 60fps in VizStudio for Android.">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<style>
+.share-shell{max-width:52rem;margin:2.4rem auto;background:var(--panel);border:1px solid var(--rule);border-radius:1.5rem;padding:clamp(1.3rem,4vw,2.4rem)}
+.share-stage{position:relative;border-radius:1.1rem;overflow:hidden;background:#0a0b0d;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid var(--rule)}
+.share-stage img{width:100%;height:100%;object-fit:cover;opacity:.72;display:block}
+.share-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.share-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 .6rem}
+.share-badge{font:700 .75rem/1.3 ui-monospace,monospace;padding:.24rem .62rem;border-radius:999px;background:#23281d;color:var(--accent);border:1px solid rgba(204,251,118,.3)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/icon.png" width="42" height="42" alt="VizStudio icon">VizStudio</a>
+  <nav aria-label="Main">
+    <a href="/templates/">All Templates</a>
+    <a href="/tools/lrc-maker.html">LRC Maker</a>
+    <a class="support" id="topPlayBtn" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="share-shell" aria-labelledby="tplTitle">
+    <div class="share-stage">
+      <img id="tplThumb" src="/og-cover.png" alt="Template preview">
+      <canvas id="vizCanvas" width="720" height="450"></canvas>
+    </div>
+    <div class="share-badges">
+      <span class="share-badge" id="tplGenre">AUDIO VISUALIZER</span>
+      <span class="share-badge" id="tplRatio">16:9 / 9:16 / 1:1</span>
+      <span class="share-badge" id="tplPrice">LIVE 60FPS GPU</span>
+    </div>
+    <h1 id="tplTitle" style="font-size:clamp(1.7rem,3.6vw,2.5rem);margin-top:.4rem">VizStudio Visualizer Preset</h1>
+    <p id="tplAuthor" style="font-size:.95rem;color:var(--accent);margin-top:.35rem">@VizStudio</p>
+    <p id="tplDesc" style="margin-top:.8rem">Open this preset in VizStudio on Android to preview it live at 60fps with your own song, add synced LRC/SRT lyrics, and render 1080p MP4 locally.</p>
+    <div class="buttons" style="margin-top:1.5rem">
+      <a id="openAppBtn" class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio">Open in VizStudio App</a>
+      <a id="installPlayBtn" class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Get on Google Play ↗</a>
+      <a class="btn-secondary" href="/templates/">Browse 130+ Templates</a>
+    </div>
+  </section>
+</main>
+<script src="/templates/catalog-data.js"></script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  let id = (params.get('id') || '').trim();
+  if (!id) {
+    const m = location.pathname.match(/\/t\/([a-zA-Z0-9_-]{8,64})/);
+    if (m) id = m[1];
+  }
+  const safeId = /^[a-z0-9_-]{8,64}$/i.test(id) ? id.toLowerCase() : '';
+  const playHref = 'https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&referrer=' + encodeURIComponent('utm_source=template_share&utm_medium=community&utm_campaign=' + (safeId || 'direct'));
+  document.getElementById('installPlayBtn').href = playHref;
+  document.getElementById('topPlayBtn').href = playHref;
+  const openBtn = document.getElementById('openAppBtn');
+  if (safeId) {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    openBtn.href = isAndroid
+      ? ('intent://t/' + safeId + '#Intent;scheme=vizstudio;package=com.piggydance.vizstudio;S.browser_fallback_url=' + encodeURIComponent(playHref) + ';end')
+      : playHref;
+  } else {
+    openBtn.href = playHref;
+  }
+
+  function applyCard(card) {
+    if (!card) return;
+    document.title = card.title + ' · Audio Visualizer Preset · VizStudio';
+    document.getElementById('tplTitle').textContent = card.title;
+    document.getElementById('tplAuthor').textContent = 'by @' + (card.authorName || 'VizStudio');
+    if (card.desc || card.description) document.getElementById('tplDesc').textContent = card.desc || card.description;
+    document.getElementById('tplGenre').textContent = (card.tag || 'visualizer').toUpperCase();
+    document.getElementById('tplRatio').textContent = card.aspect || card.aspectRatio || '16:9';
+    const p = Number(card.price || 0);
+    document.getElementById('tplPrice').textContent = p > 0 ? (p + ' CREDITS') : '0 CR · STARTER';
+    const thumb = card.thumb || (card.thumbUrl ? ('https://vizstudio-api.piggydance.tech' + card.thumbUrl) : '');
+    if (thumb) document.getElementById('tplThumb').src = thumb;
+  }
+
+  if (safeId) {
+    const local = (window.VIZ_CATALOG || []).find(x => x.id.toLowerCase() === safeId);
+    if (local) applyCard(local);
+    fetch('https://vizstudio-api.piggydance.tech/v2/community-public?id=' + encodeURIComponent(safeId))
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data && data.id) applyCard(data); })
+      .catch(() => {});
+  }
+
+  const c = document.getElementById('vizCanvas');
+  const ctx = c.getContext('2d');
+  let t = 0;
+  function frame() {
+    t += 0.035;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2, bars = 64, r0 = 76;
+    for (let i = 0; i < bars; i++) {
+      const a = (i / bars) * Math.PI * 2;
+      const amp = 14 + 36 * Math.pow(0.5 + 0.5 * Math.sin(i * 0.35 + t * 2.3) * Math.cos(i * 0.15 - t * 1.4), 2);
+      ctx.strokeStyle = 'rgba(204, 251, 118, 0.82)';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * (r0 + amp), cy + Math.sin(a) * (r0 + amp));
+      ctx.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="description" content="完整教學：在 Android 手機匯入音訊與 LRC/SRT 歌詞，套用 130+ 款即時 GPU 音訊頻譜與波形範本，本機匯出 1080p 60fps MP4 音樂影片。">
+<title>Android 手機製作音樂視覺化頻譜與 LRC 同步歌詞影片教學 · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html">
+<link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html">
+<link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html">
+<link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html">
+<link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html">
+<meta property="og:site_name" content="VizStudio by PiggyDance">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Android 手機製作音樂視覺化頻譜與 LRC 同步歌詞影片教學 · VizStudio">
+<meta property="og:description" content="完整教學：在 Android 手機匯入音訊與 LRC/SRT 歌詞，套用 130+ 款即時 GPU 音訊頻譜與波形範本，本機匯出 1080p 60fps MP4 音樂影片。">
+<meta property="og:url" content="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Android 手機製作音樂視覺化頻譜與 LRC 同步歌詞影片教學 · VizStudio">
+<meta name="twitter:description" content="完整教學：在 Android 手機匯入音訊與 LRC/SRT 歌詞，套用 130+ 款即時 GPU 音訊頻譜與波形範本，本機匯出 1080p 60fps MP4 音樂影片。">
+<meta name="twitter:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "如何在 Android 手機製作 1080p 60fps 音樂視覺化頻譜與同步歌詞 MV", "description": "完整教學：在 Android 手機匯入音訊與 LRC/SRT 歌詞，套用 130+ 款即時 GPU 音訊頻譜與波形範本，本機匯出 1080p 60fps MP4 音樂影片。", "inLanguage": "zh-Hant", "image": "https://vizstudio.piggydance.tech/og-cover.png", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/"}, "publisher": {"@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/"}, "mainEntityOfPage": "https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"}, {"@type": "HowTo", "name": "如何在 Android 手機製作 1080p 60fps 音樂視覺化頻譜與同步歌詞 MV", "description": "完整教學：在 Android 手機匯入音訊與 LRC/SRT 歌詞，套用 130+ 款即時 GPU 音訊頻譜與波形範本，本機匯出 1080p 60fps MP4 音樂影片。", "step": [{"@type": "HowToStep", "position": 1, "name": "1. 匯入本地音訊檔案", "text": "支援 MP3、WAV、FLAC、M4A 等常見音訊格式，或直接從系統分享選單將音訊傳送至 VizStudio 建立草稿。"}, {"@type": "HowToStep", "position": 2, "name": "2. 即時預覽 130+ 頻譜範本與創作者社群風格", "text": "邊播放副歌邊切換環形聲波、動態頻譜柱、放射波形與粒子光效，自由微調靈敏度、平滑度、漸層色彩與發光細節。"}, {"@type": "HowToStep", "position": 3, "name": "3. 匯入 LRC / SRT 或跟隨節奏點擊打點歌詞", "text": "直接載入現有 .lrc 或 .srt 字幕檔，或貼上純文字歌詞邊聽邊點擊對時，支援單句微調與整體時間偏移。"}, {"@type": "HowToStep", "position": 4, "name": "4. 選擇 9:16、1:1 或 16:9 畫幅並支援背景鎖屏匯出", "text": "針對 Shorts / Reels / TikTok 直式或 YouTube 橫式一鍵切換比例，支援切換至背景或鎖定螢幕繼續完成 1080p 60fps MP4 渲染。"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "音訊與背景照片會上傳到伺服器嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。所有草稿、音訊分析與影片編碼皆在手機本機執行，檔案保留在你的裝置上。"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/zh-tw/"><img src="/icon.png" width="42" height="42" alt="VizStudio icon">VizStudio</a>
+  <nav aria-label="Main">
+    <a href="/zh-tw/">Home</a>
+    <a href="/templates/">Templates</a>
+    <a href="/zh/tools/lrc-maker.html">LRC Maker</a>
+    <a class="support" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dguide_audio_visualizer_lyric_video%26utm_medium%3Dheader" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<main id="main" class="document">
+<article>
+<p class="eyebrow">創作教學  /  音樂視覺化與同步歌詞</p>
+<h1>如何在 Android 手機製作 1080p 60fps 音樂視覺化頻譜與同步歌詞 MV</h1>
+<p class="intro">無論是發表原創單曲、AI 生成歌曲、翻唱作品、Lo-Fi Beat 還是 Podcast 聲波短片，都不需要依賴電腦剪輯軟體。透過 VizStudio 即可在 Android 手機本機完成即時頻譜預覽、歌詞對軌與高幀率 MP4 匯出。</p>
+<h2 id="s-1">1. 匯入本地音訊檔案</h2>
+<p>支援 MP3、WAV、FLAC、M4A 等常見音訊格式，或直接從系統分享選單將音訊傳送至 VizStudio 建立草稿。</p>
+<h2 id="s-2">2. 即時預覽 130+ 頻譜範本與創作者社群風格</h2>
+<p>邊播放副歌邊切換環形聲波、動態頻譜柱、放射波形與粒子光效，自由微調靈敏度、平滑度、漸層色彩與發光細節。</p>
+<h2 id="s-3">3. 匯入 LRC / SRT 或跟隨節奏點擊打點歌詞</h2>
+<p>直接載入現有 .lrc 或 .srt 字幕檔，或貼上純文字歌詞邊聽邊點擊對時，支援單句微調與整體時間偏移。</p>
+<h2 id="s-4">4. 選擇 9:16、1:1 或 16:9 畫幅並支援背景鎖屏匯出</h2>
+<p>針對 Shorts / Reels / TikTok 直式或 YouTube 橫式一鍵切換比例，支援切換至背景或鎖定螢幕繼續完成 1080p 60fps MP4 渲染。</p>
+<h2 id="faq">FAQ</h2>
+<div class="faq-list">
+<details open><summary>音訊與背景照片會上傳到伺服器嗎？</summary><p>不會。所有草稿、音訊分析與影片編碼皆在手機本機執行，檔案保留在你的裝置上。</p></details>
+</div>
+<div class="cta-box">
+  <h2>立即在 Android 開始製作音樂視覺化影片</h2>
+  <div class="buttons" style="margin-top:1rem">
+    <a class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dguide_audio_visualizer_lyric_video%26utm_medium%3Dcta" rel="noopener">前往 Google Play 下載 VizStudio <span aria-hidden="true">↗</span></a>
+    <a class="btn-secondary" href="/templates/">130+ Templates →</a>
+    <a class="btn-secondary" href="/zh/tools/lrc-maker.html">Online LRC Tool →</a>
+  </div>
+</div>
+</article>
+<aside aria-label="Contents">
+<h2>Contents</h2>
+<a href="#s-1">1. 匯入本地音訊檔案</a>
+<a href="#s-2">2. 即時預覽 130+ 頻譜範本與創作者社群風格</a>
+<a href="#s-3">3. 匯入 LRC / SRT 或跟隨節奏點擊打點歌詞</a>
+<a href="#s-4">4. 選擇 9:16、1:1 或 16:9 畫幅並支援背景鎖屏匯出</a>
+<a href="#faq">FAQ</a>
+</aside>
+</main>
+<footer>
+  <p>© <a href="https://piggydance.tech/">PiggyDance</a> · VizStudio · Ages 18+</p>
+  <nav aria-label="Footer">
+    <a href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play</a>
+    <a href="/templates/">Templates</a>
+    <a href="/zh/tools/lrc-maker.html">LRC Maker</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </nav>
+</footer>
+</body>
+</html>

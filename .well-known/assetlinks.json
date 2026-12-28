@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.piggydance.vizstudio",
+      "sha256_cert_fingerprints": [
+        "CB:F6:82:94:49:14:1D:59:77:1F:6A:C5:05:70:03:46:ED:F2:31:9C:3E:63:CD:31:F7:A7:94:59:B1:48:21:24",
+        "0F:84:90:86:08:DA:F4:74:C5:EF:9A:CE:81:06:7E:9E:DA:8B:C4:60:AC:90:3F:47:C9:40:DF:1C:C2:D7:D5:02"
+      ]
+    }
+  }
+]

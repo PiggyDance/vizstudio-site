@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Online LRC lyric timestamp maker and SRT/VTT to LRC converter. Load local audio in your browser, tap spacebar to sync lyrics line by line, and export .lrc or .srt files.">
+<title>Online LRC Maker &amp; SRT to LRC Lyric Sync Tool · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html">
+<link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<meta property="og:site_name" content="VizStudio by PiggyDance">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Online LRC Maker &amp; SRT to LRC Lyric Sync Tool · VizStudio">
+<meta property="og:description" content="Load a song locally in your browser, tap along to stamp LRC lyric timings, or convert SRT/VTT subtitles to LRC in one click.">
+<meta property="og:url" content="https://vizstudio.piggydance.tech/tools/lrc-maker.html">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Online LRC Maker &amp; SRT to LRC Lyric Sync Tool · VizStudio">
+<meta name="twitter:description" content="Load a song locally in your browser, tap along to stamp LRC lyric timings, or convert SRT/VTT subtitles to LRC in one click.">
+<meta name="twitter:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"VizStudio Online LRC Maker & SRT Converter","url":"https://vizstudio.piggydance.tech/tools/lrc-maker.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Browser)","inLanguage":"en","description":"Browser-based LRC lyric timestamp generator and SRT/VTT to LRC subtitle converter with local audio playback and tap-to-time keyboard shortcuts.","publisher":{"@type":"Organization","name":"PiggyDance","url":"https://piggydance.tech/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this LRC maker upload my audio track to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your MP3, WAV, FLAC, or M4A file plays directly inside your browser via a local object URL. Neither your audio nor your lyrics leave your device."}},{"@type":"Question","name":"How do I convert an SRT subtitle file to LRC?","acceptedAnswer":{"@type":"Answer","text":"Click Import .LRC / .SRT, choose your .srt or .vtt file, verify the parsed timestamps in the editor table, and click Download .LRC."}},{"@type":"Question","name":"How do I turn my exported .LRC file into a 1080p 60fps lyric video?","acceptedAnswer":{"@type":"Answer","text":"Open VizStudio on Android, select your song and an audio spectrum template, import your .lrc file under Text → Lyrics, and render an MP4 up to 1080p 60fps locally on your phone."}}]}]}</script>
+<style>
+.tool-wrap{padding:clamp(2rem,4vw,3.4rem) 0}
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem;margin-top:1.8rem;align-items:start}
+.tool-box{background:var(--panel);border:1px solid var(--rule);border-radius:1.25rem;padding:1.35rem}
+.tool-box h2{font-size:1.22rem;margin-bottom:.85rem}
+.tool-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-bottom:.85rem}
+.tool-btn{appearance:none;border:1px solid #4c4f55;background:var(--panel-hi);color:var(--ink);border-radius:999px;padding:.5rem 1rem;font:600 .88rem/1.3 inherit;cursor:pointer}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tool-btn.primary{background:var(--accent);border-color:var(--accent);color:#152305;font-weight:700}
+.tool-btn.primary:hover{background:#e2ffaf;color:#101904}
+.tool-textarea{width:100%;min-height:14rem;background:#121316;color:var(--ink);border:1px solid var(--rule);border-radius:.9rem;padding:.9rem;font:500 .94rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.cue-list{max-height:25rem;overflow-y:auto;display:grid;gap:.45rem;padding-right:.25rem}
+.cue-item{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:center;padding:.55rem .75rem;border-radius:.75rem;background:#131518;border:1px solid transparent;cursor:pointer}
+.cue-item.active{border-color:var(--accent);background:rgba(204,251,118,.09)}
+.cue-time{font:650 .82rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);background:#1d2416;padding:.22rem .5rem;border-radius:.45rem;min-width:5.4rem;text-align:center}
+.cue-time.unset{color:var(--muted);background:#1f2126}
+.cue-text{color:var(--ink);font-size:.94rem}
+.cue-nudge{display:flex;gap:.25rem}
+.cue-nudge button{appearance:none;border:1px solid var(--rule);background:var(--panel);color:var(--muted);border-radius:.4rem;padding:.15rem .42rem;font-size:.76rem;cursor:pointer}
+.cue-nudge button:hover{border-color:var(--accent);color:var(--accent)}
+.audio-bar{width:100%;margin:.5rem 0 .85rem;accent-color:#ccfb76}
+.kbd{display:inline-block;padding:.1rem .45rem;border-radius:.35rem;border:1px solid #4e5258;background:#131518;font:600 .78rem/1.3 ui-monospace,monospace;color:var(--accent)}
+.status-line{font-size:.86rem;color:var(--muted);margin-top:.45rem}
+@media(max-width:56rem){.tool-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/" aria-label="VizStudio home"><img src="/icon.png" width="42" height="42" alt="VizStudio app icon">VizStudio</a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/templates/">Templates</a>
+    <a href="/tools/lrc-maker.html" aria-current="page">LRC Maker</a>
+    <a href="/guides/audio-visualizer-android.html">Guides</a>
+    <a class="support" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dweb_lrc_tool%26utm_medium%3Dheader" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<div class="lang-bar" role="navigation" aria-label="Language">
+  <a href="/tools/lrc-maker.html" hreflang="en" aria-current="page">EN</a>
+  <a href="/zh/tools/lrc-maker.html" hreflang="zh-Hans">简体中文</a>
+</div>
+<main id="main" class="tool-wrap">
+  <p class="eyebrow">Browser Studio Utility  /  Local Audio Only</p>
+  <h1 style="font-size:clamp(2rem,4.4vw,3.4rem)">Online LRC Lyric Sync &amp; SRT Converter</h1>
+  <p class="intro">Load an audio track directly from your device, paste lyrics or import an existing <code>.srt</code> / <code>.vtt</code> / <code>.lrc</code> file, and press <span class="kbd">Space</span> (or tap <strong>Stamp Line</strong>) as each vocal line begins. Zero cloud uploads.</p>
+
+  <div class="tool-grid">
+    <section class="tool-box" aria-labelledby="step-audio">
+      <h2 id="step-audio">1. Audio &amp; Raw Lyrics</h2>
+      <div class="tool-row">
+        <label class="tool-btn" for="audioFile">Choose Audio (MP3/WAV/FLAC/M4A)</label>
+        <input id="audioFile" type="file" accept="audio/*" hidden>
+        <label class="tool-btn" for="subFile">Import .LRC / .SRT / .VTT</label>
+        <input id="subFile" type="file" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden>
+        <button type="button" class="tool-btn" id="loadSampleBtn">Load Demo Lines</button>
+      </div>
+      <audio id="player" class="audio-bar" controls preload="metadata"></audio>
+      <div class="tool-row">
+        <span style="font-size:.84rem;color:var(--muted)">Speed:</span>
+        <button type="button" class="tool-btn" data-rate="0.75">0.75×</button>
+        <button type="button" class="tool-btn" data-rate="1">1.0×</button>
+        <button type="button" class="tool-btn" data-rate="1.25">1.25×</button>
+      </div>
+      <label for="rawLyrics" style="display:block;font-size:.88rem;color:var(--muted);margin:.6rem 0 .4rem">Paste or edit lyrics (one vocal line per row, or timed LRC/SRT):</label>
+      <textarea id="rawLyrics" class="tool-textarea" placeholder="Midnight city lights are fading slow&#10;Feel the rhythm pull us in the glow&#10;Every heartbeat echoes in the dark&#10;Turn the waveform into living art"></textarea>
+      <div class="tool-row" style="margin-top:.8rem;margin-bottom:0">
+        <button type="button" class="tool-btn primary" id="applyLinesBtn">Load Lines into Timeline →</button>
+        <button type="button" class="tool-btn" id="clearTimesBtn">Reset Timestamps</button>
+      </div>
+      <p id="statusMsg" class="status-line">Ready. Load an audio file and click "Load Lines into Timeline".</p>
+    </section>
+
+    <section class="tool-box" aria-labelledby="step-sync">
+      <h2 id="step-sync">2. Tap-to-Sync Timeline &amp; Export</h2>
+      <div class="tool-row">
+        <button type="button" class="tool-btn primary" id="stampBtn">Stamp Active Line (Space)</button>
+        <button type="button" class="tool-btn" id="offsetMinusBtn">All −100ms</button>
+        <button type="button" class="tool-btn" id="offsetPlusBtn">All +100ms</button>
+      </div>
+      <div id="cueList" class="cue-list" role="list" aria-label="Lyric cue timeline"></div>
+      <div class="tool-row" style="margin-top:1rem;margin-bottom:0">
+        <button type="button" class="tool-btn primary" id="downloadLrcBtn">Download .LRC</button>
+        <button type="button" class="tool-btn" id="downloadSrtBtn">Download .SRT</button>
+        <button type="button" class="tool-btn" id="copyLrcBtn">Copy LRC</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-box" style="margin-top:2.2rem" aria-labelledby="render-cta">
+    <h2 id="render-cta">Turn your synced .LRC + song into a 1080p 60fps music video</h2>
+    <p>Import your <code>.lrc</code> or <code>.srt</code> file directly into <strong>VizStudio for Android</strong>, layer it over 130+ live GPU audio spectrum and circular waveform templates, and export crisp 9:16, 1:1, or 16:9 MP4 videos right on your phone.</p>
+    <div class="buttons" style="margin-top:1rem">
+      <a class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dweb_lrc_tool%26utm_medium%3Dcta_box" rel="noopener">Get VizStudio on Google Play <span aria-hidden="true">↗</span></a>
+      <a class="btn-secondary" href="/templates/">Browse 130+ Visualizer Templates →</a>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">LRC &amp; SRT Sync Questions</h2>
+    <div class="faq-list">
+      <details open><summary>Does this LRC maker upload my audio track to a server?</summary><p>No. Your MP3, WAV, FLAC, or M4A file plays directly inside your browser via a local object URL. Neither your audio nor your lyrics leave your device.</p></details>
+      <details><summary>How do I convert an SRT subtitle file to LRC?</summary><p>Click <strong>Import .LRC / .SRT / .VTT</strong>, select your subtitle file, review the converted <code>[mm:ss.xx]</code> timestamps in the timeline, and click <strong>Download .LRC</strong>.</p></details>
+      <details><summary>Can I open my .LRC file straight inside VizStudio on Android?</summary><p>Yes. In VizStudio 0.8+, you can either share an <code>.lrc</code> or audio file directly to VizStudio from your Android file manager, or import it inside any project under <strong>Text → Lyrics</strong>.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© <a href="https://piggydance.tech/">PiggyDance</a> · VizStudio · Ages 18+</p>
+  <nav aria-label="Footer">
+    <a href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play</a>
+    <a href="/templates/">Templates</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+    <a href="/delete-account.html">Delete account</a>
+  </nav>
+</footer>
+<script>
+(function(){
+  const player = document.getElementById('player');
+  const rawEl = document.getElementById('rawLyrics');
+  const cueListEl = document.getElementById('cueList');
+  const statusEl = document.getElementById('statusMsg');
+  let cues = [];
+  let activeIdx = 0;
+  let trackBase = 'lyrics';
+
+  function fmtLrc(sec){
+    if (sec == null || isNaN(sec) || sec < 0) return null;
+    const totalCs = Math.round(sec * 100);
+    const mm = String(Math.floor(totalCs / 6000)).padStart(2, '0');
+    const ss = String(Math.floor((totalCs % 6000) / 100)).padStart(2, '0');
+    const cs = String(totalCs % 100).padStart(2, '0');
+    return '[' + mm + ':' + ss + '.' + cs + ']';
+  }
+
+  function fmtSrt(sec){
+    const msTotal = Math.max(0, Math.round((sec || 0) * 1000));
+    const hh = String(Math.floor(msTotal / 3600000)).padStart(2, '0');
+    const mm = String(Math.floor((msTotal % 3600000) / 60000)).padStart(2, '0');
+    const ss = String(Math.floor((msTotal % 60000) / 1000)).padStart(2, '0');
+    const ms = String(msTotal % 1000).padStart(3, '0');
+    return hh + ':' + mm + ':' + ss + ',' + ms;
+  }
+
+  function parseTimeToken(h, m, s, frac){
+    const hh = h ? parseInt(h, 10) : 0;
+    const mm = parseInt(m, 10) || 0;
+    const ss = parseInt(s, 10) || 0;
+    let f = 0;
+    if (frac) f = parseInt(frac.padEnd(3, '0').slice(0, 3), 10) / 1000;
+    return hh * 3600 + mm * 60 + ss + f;
+  }
+
+  function parseInput(text){
+    const normalized = text.replace(/\r\n?/g, '\n').trim();
+    if (!normalized) return [];
+    if (normalized.includes('-->')) {
+      const blocks = normalized.replace(/^WEBVTT[^\n]*\n+/i, '').split(/\n{2,}/);
+      const out = [];
+      const arrowRe = /(?:(\d{1,2}):)?(\d{2}):(\d{2})[.,](\d{1,3})\s*-->/;
+      for (const b of blocks) {
+        const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
+        const idx = lines.findIndex(l => arrowRe.test(l));
+        if (idx >= 0) {
+          const m = arrowRe.exec(lines[idx]);
+          const body = lines.slice(idx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+          if (body) out.push({ time: parseTimeToken(m[1], m[2], m[3], m[4]), text: body });
+        }
+      }
+      if (out.length) return out;
+    }
+    const lrcRe = /^\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\](.*)$/;
+    const out = [];
+    for (const rawLine of normalized.split('\n')) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (/^\[(ti|ar|al|by|offset|length|re|ve):/i.test(line)) continue;
+      const m = lrcRe.exec(line);
+      if (m) {
+        const body = m[4].replace(/\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g, '').trim();
+        if (body) out.push({ time: parseTimeToken(null, m[1], m[2], m[3]), text: body });
+      } else {
+        out.push({ time: null, text: line });
+      }
+    }
+    return out;
+  }
+
+  function render(){
+    cueListEl.innerHTML = '';
+    cues.forEach((cue, i) => {
+      const row = document.createElement('div');
+      row.className = 'cue-item' + (i === activeIdx ? ' active' : '');
+      row.setAttribute('role', 'listitem');
+      const stamp = fmtLrc(cue.time);
+      const tSpan = document.createElement('span');
+      tSpan.className = 'cue-time' + (stamp ? '' : ' unset');
+      tSpan.textContent = stamp || '[--:--.--]';
+      const txt = document.createElement('span');
+      txt.className = 'cue-text';
+      txt.textContent = cue.text;
+      const nudges = document.createElement('div');
+      nudges.className = 'cue-nudge';
+      const bMinus = document.createElement('button');
+      bMinus.type = 'button'; bMinus.textContent = '−0.2s';
+      bMinus.onclick = (e) => { e.stopPropagation(); if (cue.time != null) { cue.time = Math.max(0, cue.time - 0.2); render(); } };
+      const bPlus = document.createElement('button');
+      bPlus.type = 'button'; bPlus.textContent = '+0.2s';
+      bPlus.onclick = (e) => { e.stopPropagation(); if (cue.time != null) { cue.time = cue.time + 0.2; render(); } };
+      nudges.append(bMinus, bPlus);
+      row.onclick = () => {
+        activeIdx = i;
+        if (cue.time != null && player.src) player.currentTime = cue.time;
+        render();
+      };
+      row.append(tSpan, txt, nudges);
+      cueListEl.appendChild(row);
+    });
+    const activeNode = cueListEl.children[activeIdx];
+    if (activeNode) activeNode.scrollIntoView({ block: 'nearest' });
+  }
+
+  function loadFromTextarea(){
+    cues = parseInput(rawEl.value);
+    activeIdx = 0;
+    render();
+    statusEl.textContent = cues.length ? ('Loaded ' + cues.length + ' lines. Play audio and press Space to stamp each line.') : 'Paste at least one lyric line first.';
+  }
+
+  function stampCurrent(){
+    if (!cues.length) loadFromTextarea();
+    if (!cues.length) return;
+    if (activeIdx >= cues.length) activeIdx = cues.length - 1;
+    cues[activeIdx].time = player.currentTime || 0;
+    if (player.paused && player.src) player.play().catch(()=>{});
+    if (activeIdx < cues.length - 1) activeIdx++;
+    render();
+  }
+
+  function buildLrc(){
+    if (!cues.length) loadFromTextarea();
+    return cues.map((c, i) => (fmtLrc(c.time != null ? c.time : i * 3) + ' ' + c.text)).join('\n') + '\n';
+  }
+
+  function buildSrt(){
+    if (!cues.length) loadFromTextarea();
+    const dur = player.duration && isFinite(player.duration) ? player.duration : 9999;
+    return cues.map((c, i) => {
+      const start = c.time != null ? c.time : i * 3;
+      const next = (i + 1 < cues.length && cues[i + 1].time != null) ? Math.max(start + 0.5, cues[i + 1].time - 0.05) : Math.min(dur, start + 3.2);
+      return (i + 1) + '\n' + fmtSrt(start) + ' --> ' + fmtSrt(next) + '\n' + c.text;
+    }).join('\n\n') + '\n';
+  }
+
+  function downloadBlob(content, ext, mime){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = trackBase + ext;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  document.getElementById('audioFile').onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    trackBase = f.name.replace(/\.[^.]+$/, '') || 'lyrics';
+    player.src = URL.createObjectURL(f);
+    statusEl.textContent = 'Loaded audio: ' + f.name + ' (local browser playback).';
+  };
+  document.getElementById('subFile').onchange = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    trackBase = f.name.replace(/\.[^.]+$/, '') || trackBase;
+    rawEl.value = await f.text();
+    loadFromTextarea();
+    statusEl.textContent = 'Imported ' + f.name + ' (' + cues.length + ' cues).';
+  };
+  document.getElementById('loadSampleBtn').onclick = () => {
+    rawEl.value = 'Midnight city lights are fading slow\nFeel the rhythm pull us in the glow\nEvery heartbeat echoes in the dark\nTurn the waveform into living art';
+    loadFromTextarea();
+  };
+  document.getElementById('applyLinesBtn').onclick = loadFromTextarea;
+  document.getElementById('clearTimesBtn').onclick = () => { cues.forEach(c => c.time = null); activeIdx = 0; render(); };
+  document.getElementById('stampBtn').onclick = stampCurrent;
+  document.getElementById('offsetMinusBtn').onclick = () => { cues.forEach(c => { if (c.time != null) c.time = Math.max(0, c.time - 0.1); }); render(); };
+  document.getElementById('offsetPlusBtn').onclick = () => { cues.forEach(c => { if (c.time != null) c.time += 0.1; }); render(); };
+  document.getElementById('downloadLrcBtn').onclick = () => downloadBlob(buildLrc(), '.lrc', 'text/plain;charset=utf-8');
+  document.getElementById('downloadSrtBtn').onclick = () => downloadBlob(buildSrt(), '.srt', 'application/x-subrip;charset=utf-8');
+  document.getElementById('copyLrcBtn').onclick = async () => {
+    await navigator.clipboard.writeText(buildLrc());
+    statusEl.textContent = 'Copied LRC output to clipboard.';
+  };
+  document.querySelectorAll('[data-rate]').forEach(btn => {
+    btn.onclick = () => { player.playbackRate = parseFloat(btn.dataset.rate); };
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== rawEl && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      stampCurrent();
+    }
+  });
+  loadFromTextarea();
+})();
+</script>
+</body>
+</html>

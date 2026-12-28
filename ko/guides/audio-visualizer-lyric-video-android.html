@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="description" content="PC 편집 프로그램 없이 안드로이드 폰에서 MP3/WAV 음원과 LRC/SRT 가사를 결합해 1080p 60fps 오디오 스펙트럼 뮤직비디오를 제작하는 방법.">
+<title>안드로이드에서 오디오 비주얼라이저 및 LRC 동기화 가사 비디오 만드는 법 · VizStudio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html">
+<link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html">
+<link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html">
+<link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html">
+<link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html">
+<meta property="og:site_name" content="VizStudio by PiggyDance">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="안드로이드에서 오디오 비주얼라이저 및 LRC 동기화 가사 비디오 만드는 법 · VizStudio">
+<meta property="og:description" content="PC 편집 프로그램 없이 안드로이드 폰에서 MP3/WAV 음원과 LRC/SRT 가사를 결합해 1080p 60fps 오디오 스펙트럼 뮤직비디오를 제작하는 방법.">
+<meta property="og:url" content="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html">
+<meta property="og:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="안드로이드에서 오디오 비주얼라이저 및 LRC 동기화 가사 비디오 만드는 법 · VizStudio">
+<meta name="twitter:description" content="PC 편집 프로그램 없이 안드로이드 폰에서 MP3/WAV 음원과 LRC/SRT 가사를 결합해 1080p 60fps 오디오 스펙트럼 뮤직비디오를 제작하는 방법.">
+<meta name="twitter:image" content="https://vizstudio.piggydance.tech/og-cover.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "안드로이드 스마트폰에서 1080p 60fps 오디오 스펙트럼 & LRC 가사 동영상 만들기", "description": "PC 편집 프로그램 없이 안드로이드 폰에서 MP3/WAV 음원과 LRC/SRT 가사를 결합해 1080p 60fps 오디오 스펙트럼 뮤직비디오를 제작하는 방법.", "inLanguage": "ko", "image": "https://vizstudio.piggydance.tech/og-cover.png", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/"}, "publisher": {"@type": "Organization", "name": "PiggyDance", "url": "https://piggydance.tech/"}, "mainEntityOfPage": "https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"}, {"@type": "HowTo", "name": "안드로이드 스마트폰에서 1080p 60fps 오디오 스펙트럼 & LRC 가사 동영상 만들기", "description": "PC 편집 프로그램 없이 안드로이드 폰에서 MP3/WAV 음원과 LRC/SRT 가사를 결합해 1080p 60fps 오디오 스펙트럼 뮤직비디오를 제작하는 방법.", "step": [{"@type": "HowToStep", "position": 1, "name": "1. 기기 내 오디오 트랙 불러오기", "text": "MP3, WAV, FLAC, M4A 파일을 앱에서 열거나 파일 관리자 공유 메뉴에서 VizStudio를 선택해 즉시 초안을 생성합니다."}, {"@type": "HowToStep", "position": 2, "name": "2. 130+ 템플릿 및 크리에이터 프리셋 실시간 60fps 미리보기", "text": "원형 링, 스펙트럼 바, 파형, 파티클 효과를 음악 재생 중 실시간으로 비교하고 감도, 스무딩, 네온 글로우 색상을 커스터마이징하세요."}, {"@type": "HowToStep", "position": 3, "name": "3. LRC / SRT 자막 가져오기 또는 탭하여 가사 싱크 맞추기", "text": ".lrc 또는 .srt 파일을 바로 불러오거나 텍스트 가사를 붙여넣고 노래에 맞춰 화면을 탭해 줄 단위 싱크를 정확히 맞출 수 있습니다."}, {"@type": "HowToStep", "position": 4, "name": "4. 9:16·1:1·16:9 비율 전환 및 화면 꺼짐 백그라운드 내보내기", "text": "플랫폼에 맞는 화면 비율과 최대 1080p 60fps 화질을 선택하세요. 화면을 끄거나 다른 앱을 사용하는 동안에도 백그라운드에서 안전하게 MP4 렌더링이 완료됩니다."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "미발매 음원이나 사진이 서버로 업로드되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 오디오 분석과 동영상 인코딩은 모두 스마트폰 로컬에서 처리되어 개인 파일이 외부로 전송되지 않습니다."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/ko/"><img src="/icon.png" width="42" height="42" alt="VizStudio icon">VizStudio</a>
+  <nav aria-label="Main">
+    <a href="/ko/">Home</a>
+    <a href="/templates/">Templates</a>
+    <a href="/tools/lrc-maker.html">LRC Maker</a>
+    <a class="support" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dguide_audio_visualizer_lyric_video%26utm_medium%3Dheader" rel="noopener">Google Play ↗</a>
+  </nav>
+</header>
+<main id="main" class="document">
+<article>
+<p class="eyebrow">가이드  /  뮤직 비주얼라이저 &amp; 리릭 비디오</p>
+<h1>안드로이드 스마트폰에서 1080p 60fps 오디오 스펙트럼 &amp; LRC 가사 동영상 만들기</h1>
+<p class="intro">자작곡, 커버곡, 타입 비트(Type Beat), AI 생성 음악, 팟캐스트 클립을 유튜브 쇼츠, 릴스, 틱톡에 올릴 때 스마트폰 기기 내 GPU 렌더링만으로 매끄러운 60fps 스펙트럼 및 가사 영상을 완성할 수 있습니다.</p>
+<h2 id="s-1">1. 기기 내 오디오 트랙 불러오기</h2>
+<p>MP3, WAV, FLAC, M4A 파일을 앱에서 열거나 파일 관리자 공유 메뉴에서 VizStudio를 선택해 즉시 초안을 생성합니다.</p>
+<h2 id="s-2">2. 130+ 템플릿 및 크리에이터 프리셋 실시간 60fps 미리보기</h2>
+<p>원형 링, 스펙트럼 바, 파형, 파티클 효과를 음악 재생 중 실시간으로 비교하고 감도, 스무딩, 네온 글로우 색상을 커스터마이징하세요.</p>
+<h2 id="s-3">3. LRC / SRT 자막 가져오기 또는 탭하여 가사 싱크 맞추기</h2>
+<p>.lrc 또는 .srt 파일을 바로 불러오거나 텍스트 가사를 붙여넣고 노래에 맞춰 화면을 탭해 줄 단위 싱크를 정확히 맞출 수 있습니다.</p>
+<h2 id="s-4">4. 9:16·1:1·16:9 비율 전환 및 화면 꺼짐 백그라운드 내보내기</h2>
+<p>플랫폼에 맞는 화면 비율과 최대 1080p 60fps 화질을 선택하세요. 화면을 끄거나 다른 앱을 사용하는 동안에도 백그라운드에서 안전하게 MP4 렌더링이 완료됩니다.</p>
+<h2 id="faq">FAQ</h2>
+<div class="faq-list">
+<details open><summary>미발매 음원이나 사진이 서버로 업로드되나요?</summary><p>아니요. 오디오 분석과 동영상 인코딩은 모두 스마트폰 로컬에서 처리되어 개인 파일이 외부로 전송되지 않습니다.</p></details>
+</div>
+<div class="cta-box">
+  <h2>스마트폰에서 바로 뮤직 비주얼라이저 시작하기</h2>
+  <div class="buttons" style="margin-top:1rem">
+    <a class="action" href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio&amp;referrer=utm_source%3Dguide_audio_visualizer_lyric_video%26utm_medium%3Dcta" rel="noopener">Google Play에서 VizStudio 다운로드 <span aria-hidden="true">↗</span></a>
+    <a class="btn-secondary" href="/templates/">130+ Templates →</a>
+    <a class="btn-secondary" href="/tools/lrc-maker.html">Online LRC Tool →</a>
+  </div>
+</div>
+</article>
+<aside aria-label="Contents">
+<h2>Contents</h2>
+<a href="#s-1">1. 기기 내 오디오 트랙 불러오기</a>
+<a href="#s-2">2. 130+ 템플릿 및 크리에이터 프리셋 실시간 60fps 미리보기</a>
+<a href="#s-3">3. LRC / SRT 자막 가져오기 또는 탭하여 가사 싱크 맞추기</a>
+<a href="#s-4">4. 9:16·1:1·16:9 비율 전환 및 화면 꺼짐 백그라운드 내보내기</a>
+<a href="#faq">FAQ</a>
+</aside>
+</main>
+<footer>
+  <p>© <a href="https://piggydance.tech/">PiggyDance</a> · VizStudio · Ages 18+</p>
+  <nav aria-label="Footer">
+    <a href="https://play.google.com/store/apps/details?id=com.piggydance.vizstudio" rel="noopener">Google Play</a>
+    <a href="/templates/">Templates</a>
+    <a href="/tools/lrc-maker.html">LRC Maker</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </nav>
+</footer>
+</body>
+</html>

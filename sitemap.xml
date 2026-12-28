@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vizstudio.piggydance.tech/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/"/>
@@ -13,8 +14,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
@@ -30,8 +31,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -47,8 +48,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -64,8 +65,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -81,8 +82,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -98,8 +99,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -115,8 +116,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -132,8 +133,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -149,8 +150,8 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -166,52 +167,298 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/"/>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/tools/lrc-maker.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html"/>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/tools/lrc-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/tools/lrc-maker.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/edm.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/lofi.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/hiphop.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/synthwave.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/pop.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/rock.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/ambient.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/templates/minimal.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/sync-lyrics-music-video-android.html"/>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/guides/ai-music-visualizer-lyric-video-android.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/guides/avee-player-alternative-android.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/guides/podcast-audiogram-waveform-video-android.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/zh/guides/ai-music-lyric-visualizer-android.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vizstudio.piggydance.tech/zh/guides/music-visualizer-spectrum-android.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://vizstudio.piggydance.tech/zh-tw/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://vizstudio.piggydance.tech/ja/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://vizstudio.piggydance.tech/ko/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vizstudio.piggydance.tech/es/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vizstudio.piggydance.tech/fr/guides/visualiseur-audio-video-paroles-android.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vizstudio.piggydance.tech/de/guides/audio-visualizer-musikvideo-android.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vizstudio.piggydance.tech/ru/guides/audio-visualizer-lyric-video-android.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vizstudio.piggydance.tech/pt/guides/visualizador-audio-video-letras-android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vizstudio.piggydance.tech/guides/audio-visualizer-android.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/privacy.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/terms.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://vizstudio.piggydance.tech/delete-account.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
 </urlset>
